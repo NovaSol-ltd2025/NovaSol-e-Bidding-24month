@@ -942,11 +942,12 @@ function calculateContractPeriod() {
     return months;
 }
 
+// แก้ไข: ขยายตัวเลือกจาก 12 เดือน เป็น 24 เดือน เพื่อรองรับสัญญาระยะยาว
+// หากระยะเวลาสัญญาจริงยาวเกิน 24 เดือน ระบบจะขยาย dropdown ให้ครอบคลุมสัญญานั้นโดยอัตโนมัติ
 function buildMonthSelector(contractM) {
     const sel = $('#monthSelector');
     sel.empty();
-    const MAX_MONTHS = 24; // เปลี่ยนจาก 12 เป็น 24 เพื่อรองรับสัญญายาว
-    // ถ้าสัญญายาวกว่า 24 เดือน ให้ขยาย dropdown ตามจริง
+    const MAX_MONTHS = 24; // เดิมคือ 12 — เปลี่ยนเป็น 24 ตามที่ลูกค้าต้องการ
     const upperLimit = Math.max(MAX_MONTHS, contractM || 0);
     for (let m = 1; m <= upperLimit; m++) {
         const label = m === contractM ? `${m} เดือน ★ (ตามสัญญา)` : `${m} เดือน`;
