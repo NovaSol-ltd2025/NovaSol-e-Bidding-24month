@@ -945,13 +945,16 @@ function calculateContractPeriod() {
 function buildMonthSelector(contractM) {
     const sel = $('#monthSelector');
     sel.empty();
-    for (let m = 1; m <= 12; m++) {
+    const MAX_MONTHS = 24; // เปลี่ยนจาก 12 เป็น 24 เพื่อรองรับสัญญายาว
+    // ถ้าสัญญายาวกว่า 24 เดือน ให้ขยาย dropdown ตามจริง
+    const upperLimit = Math.max(MAX_MONTHS, contractM || 0);
+    for (let m = 1; m <= upperLimit; m++) {
         const label = m === contractM ? `${m} เดือน ★ (ตามสัญญา)` : `${m} เดือน`;
         const opt = $('<option>').val(m).text(label);
         if (m === contractM) opt.addClass('contract-month');
         sel.append(opt);
     }
-    const def = (contractM >= 1 && contractM <= 12) ? contractM : 12;
+    const def = (contractM >= 1 && contractM <= upperLimit) ? contractM : MAX_MONTHS;
     sel.val(def);
     selectedMonthsForSave = def;
 }
@@ -1313,7 +1316,7 @@ $(document).ready(function () {
     // ---- LOGIN ----
     // โหลด GAS URL ที่เคยบันทึกไว้
     const savedGasUrl = localStorage.getItem('gasWebAppUrl') ||
-        'https://script.google.com/macros/s/AKfycbx3CFaO5FxqTGfpEWH5Lns8m4YGMvSJtfIHuqeJDHaJWJPu50vRIUyhwjxF-qVZ-iqffw/exec';
+        'https://script.google.com/macros/s/AKfycbwQZYfR5P45ZzqchxnyAcCsId7KgdUEwQEniv5ofX5taPwpUy-stJg9XXbXGDy9YQTk/exec';
     $('#loginGasUrl').val(savedGasUrl);
 
     $('#loginGasUrl').on('change', function () {
